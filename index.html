@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AstroGolf • Alpine Crossing</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <svg
+      viewBox="0 0 48 40"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+    >
+      <circle cx="23" cy="20" r="14" />
+      <ellipse
+        cx="23"
+        cy="20"
+        rx="24"
+        ry="5"
+        transform="rotate(-28 23 20)"
+        stroke="#00978b"
+      /></svg
+    ><b>AstroGolf</b><strong class="sep">Earth Cup &nbsp; / &nbsp; 06</strong
+    ><button class="flat" id="goals"><span id="stars"></span>Objectives</button
+    ><i></i><button id="journal" class="flat">Journal</button
+    ><button id="sound" class="flat">Sound on</button>
+  </header>
+  <div id="field">
+    <canvas id="sky"></canvas>
+    <div id="msg" role="status"></div>
+  </div>
+  <nav></nav>
+  <main>
+    <section>
+      <div class="row">
+        <h3>Launch</h3>
+        <button id="swing" class="primary">▶ &nbsp; Swing</button>
+      </div>
+      <div class="row">
+        Angle
+        <div class="group">
+          <button>−</button><span id="angle"></span><button>+</button>
+        </div>
+      </div>
+      <div class="row">
+        Speed
+        <div class="group">
+          <button>−</button><span id="speed"></span><button>+</button>
+        </div>
+      </div>
+      <div class="row">
+        <small id="components"></small
+        ><button id="hint" class="flat">Hint</button>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <h3>Playback</h3>
+        <strong id="clock"></strong>
+      </div>
+      <div class="row" id="metrics"></div>
+      <input
+        type="range"
+        id="time"
+        min="0"
+        step=".001"
+        value="0"
+        aria-label="Review elapsed flight"
+      />
+      <div class="row" id="stops">
+        <label for="stopAt">Pause at</label
+        ><select id="stopAt" aria-label="Pause at">
+          <option value="off">Off</option>
+          <option value="apex">Apex</option>
+          <option value="custom">Time</option></select
+        ><span id="moment" hidden
+          ><button id="earlier" aria-label="Subtract 0.1 seconds">−</button
+          ><input
+            id="sec"
+            type="number"
+            aria-label="Pause time in seconds"
+            min="0.01"
+            max="4"
+            step=".01"
+            value="0.50"
+          />s<button id="later" aria-label="Add 0.1 seconds">+</button></span
+        ><small id="note"></small>
+      </div>
+      <div class="row" id="actions">
+        <button id="play" class="primary">Pause</button
+        ><select id="rate" aria-label="Playback speed">
+          <option value=".25">0.25×</option>
+          <option value=".5">0.5×</option>
+          <option selected value="1">1×</option>
+          <option value="2">2×</option></select
+        ><button id="replay">↻ Replay</button><button id="reset">Reset</button>
+      </div>
+    </section>
+    <section id="chart">
+      <div class="row">
+        <select id="kind">
+          <option>Height vs time</option>
+          <option>Distance vs time</option>
+          <option>Vertical velocity vs time</option>
+          <option>Horizontal velocity vs time</option>
+          <option>Height vs distance</option></select
+        ><button id="expand" aria-label="Expand graph">⛶</button>
+      </div>
+      <canvas id="plot"></canvas>
+    </section>
+  </main>
+  <dialog>
+    <div id="details"></div>
+    <button class="primary" onclick="this.parentNode.close()">Close</button>
+  </dialog>
+  <script src="game.js"></script>
+</html>
